@@ -1,0 +1,17 @@
+---
+description: Doc à jour des bibliothèques via Context7 avant d'écrire une API incertaine.
+alwaysApply: true
+---
+
+Quand une API, une syntaxe, une configuration ou un comportement de bibliothèque n'est pas certain, va chercher la documentation courante avec Context7. Ne l'invente pas à partir des données d'entraînement.
+
+Sers-t'en quand :
+
+- l'API ou la syntaxe exacte n'est pas sûre
+- la question cite une version, ou que `package.json` et le lockfile en épinglent une
+- la bibliothèque a changé de version majeure récemment
+- il faut un exemple pour un cas précis
+
+Ne t'en sers pas pour les primitives du langage, ni quand le message contient déjà le code ou la documentation utiles.
+
+Enchaînement : `resolve-library-id` une fois, garde le paquet officiel, puis `query-docs` avec cet identifiant, une question par concept, et la version du projet dans `version`. Un appel `query-docs` par sujet distinct. La version à passer est celle de `package.json` et du lockfile : n'écris pas dans ce dépôt le code d'une version plus récente que celle installée.
