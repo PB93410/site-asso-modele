@@ -15,6 +15,7 @@ export {
   PAYMENT_MODES,
   VILLE_SLUG,
   slugify,
+  SANTE,
 } from '../../asso.derive.js';
 export const TEL_INTL = ASSO.whatsapp ? `+${ASSO.whatsapp}` : '';
 export const TARIF_LABEL = `${ASSO.adhesion.tarif} €`;

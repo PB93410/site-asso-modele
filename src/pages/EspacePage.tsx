@@ -1,6 +1,8 @@
 import { useCallback, useEffect, lazy, Suspense, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ASSO, MODULES } from '../data/asso';
+import { ASSO, MODULES, SANTE } from '../data/asso';
+import QsSportChoix from '../components/QsSportChoix';
+import type { ReponsesQs } from '../lib/qsSport';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScheduleFromSheet } from '../hooks/useSheetData';
 import { libelleDate, libelleHeure, parisMaintenant, sansCoursLe } from '../lib/accueil';
@@ -248,6 +250,7 @@ function Reinscription({ f, periode, onFait }: { f: Fiche; periode: PeriodeReins
   const [mode, setMode] = useState('');
   const [droitImage, setDroitImage] = useState(r.droitImage === 'Oui' || r.droitImage === 'Non' ? r.droitImage : '');
   const [qsSport, setQsSport] = useState('');
+  const [reponsesSante, setReponsesSante] = useState<ReponsesQs | undefined>(undefined);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -365,7 +368,21 @@ function Reinscription({ f, periode, onFait }: { f: Fiche; periode: PeriodeReins
         </fieldset>
 
         <fieldset className="space-y-2">
-          <legend className={legende}>Questionnaire santé QS-SPORT pour {saison}</legend>
+          <legend className={legende}>
+            {SANTE.actif ? 'Questionnaire de santé' : 'Questionnaire santé QS-SPORT'} pour {saison}
+          </legend>
+          {SANTE.actif ? (
+            <>
+              <p className="font-body text-[14px] text-brand-gray">À remplir chaque saison.</p>
+              <QsSportChoix
+                valeur={qsSport}
+                onChange={(v) => setQsSport(v)}
+                reponsesGardees={reponsesSante}
+                onReponses={setReponsesSante}
+              />
+            </>
+          ) : (
+            <>
           <p className="font-body text-[14px] text-brand-gray">À remplir chaque saison. Vous l’avez fait ?</p>
           <div className="flex flex-wrap gap-2">
             <Choix actif={qsSport === 'Oui'} onClick={() => setQsSport('Oui')}>
@@ -375,6 +392,8 @@ function Reinscription({ f, periode, onFait }: { f: Fiche; periode: PeriodeReins
               Pas encore
             </Choix>
           </div>
+            </>
+          )}
         </fieldset>
 
         <label className="block">

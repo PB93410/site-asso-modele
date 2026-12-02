@@ -102,7 +102,7 @@ export function formatAdhesionFiche(f) {
   if (birth) lines.push(`Né(e) le : ${birth}`);
   if (addr) lines.push(`Adresse : ${addr}`);
   if (dash(f.droit_image)) lines.push(`Droit à l’image : ${String(f.droit_image).trim()}`);
-  if (dash(f.qs_sport)) lines.push(`QS-SPORT : ${String(f.qs_sport).trim()}`);
+  if (dash(f.qs_sport)) lines.push(`Questionnaire de santé : ${String(f.qs_sport).trim()}`);
   if (connu) lines.push(`Nous a connus : ${connu}`);
   if (cours) {
     lines.push('');

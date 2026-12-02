@@ -110,7 +110,7 @@ export default function MembershipSection({ variant = 'tarifs' }: { variant?: 'h
             {[
               {
                 q: 'Faut-il un certificat médical ?',
-                a: 'Non pour la pratique de loisir. Un questionnaire QS-SPORT suffit. Si une réponse est positive, un certificat vous sera demandé.',
+                a: 'Non pour la pratique de loisir. Un questionnaire de santé suffit. Si une réponse est positive, un certificat vous sera demandé.',
               },
               {
                 q: 'Je m’engage pour toute la saison ?',

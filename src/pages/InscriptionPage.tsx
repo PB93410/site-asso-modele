@@ -18,9 +18,12 @@ import {
   PAIEMENTS_BUREAU,
   PAIEMENT_NOM,
   PAYMENT_MODES,
+  SANTE,
   TARIF_LABEL,
 } from '../data/asso';
 import ContactDirect from '../components/ContactDirect';
+import QsSportChoix from '../components/QsSportChoix';
+import { libelleQsSport, type ReponsesQs } from '../lib/qsSport';
 import { SEASON_LABEL } from '../data/CONFIG';
 import { usePageMeta } from '../hooks/usePageMeta';
 import {
@@ -193,6 +196,8 @@ export default function InscriptionPage() {
   const [listeAttente, setListeAttente] = useState(false);
   const [passSport, setPassSport] = useState(false);
   const [ancv, setAncv] = useState('');
+  // Réponses du questionnaire de santé : en mémoire de la page seulement (retour d'étape), jamais stockées ni envoyées.
+  const [reponsesSante, setReponsesSante] = useState<ReponsesQs | undefined>(undefined);
   const [ce, setCe] = useState('');
   const [paidByCarte, setPaidByCarte] = useState(alreadyOk && wantsCarte);
   // Paiement en ligne branché (HelloAsso) : référence de la demande, lien de paiement, retour de HelloAsso.
@@ -355,7 +360,7 @@ export default function InscriptionPage() {
     { label: 'Cours', valeur: form.cours.join(', ') || 'Pas encore choisi', etape: 3 },
     {
       label: 'Photos / santé',
-      valeur: `Photos : ${form.droit_image || '?'} · Questionnaire santé : ${form.qs_sport === 'Oui' ? 'fait' : 'pas encore'}`,
+      valeur: `Photos : ${form.droit_image || '?'} · Questionnaire santé : ${SANTE.actif ? libelleQsSport(form.qs_sport) : form.qs_sport === 'Oui' ? 'fait' : 'pas encore'}`,
       etape: 3,
     },
     {
@@ -913,8 +918,20 @@ export default function InscriptionPage() {
                 </fieldset>
                 <fieldset id="qs_sport" tabIndex={-1} aria-describedby={errorField === 'qs_sport' ? 'adhesion-erreur' : undefined} className="focus:outline-none focus:ring-2 focus:ring-orange-primary/40 rounded-2xl bg-gradient-to-br from-orange-primary/10 to-[#FDF8F1] p-4 border border-orange-primary/20">
                   <legend className="font-body text-sm font-semibold text-brand-black px-1">
-                    Questionnaire santé QS-SPORT <span className="text-orange-primary">*</span>
+                    {SANTE.actif ? 'Questionnaire de santé' : 'Questionnaire santé QS-SPORT'}{' '}
+                    <span className="text-orange-primary">*</span>
                   </legend>
+                  {SANTE.actif ? (
+                    <QsSportChoix
+                      valeur={form.qs_sport}
+                      onChange={(v) => setField('qs_sport', v)}
+                      prenom={form.prenom.trim()}
+                      signalerManquantes={errorField === 'qs_sport'}
+                      reponsesGardees={reponsesSante}
+                      onReponses={setReponsesSante}
+                    />
+                  ) : (
+                    <>
                   <p className="font-body text-[13px] text-brand-gray mb-3">
                     Pas de certificat médical pour le loisir. Une petite déclaration santé
                     suffit. Vous l'avez déjà remplie ?
@@ -927,6 +944,8 @@ export default function InscriptionPage() {
                       Pas encore
                     </Chip>
                   </div>
+                    </>
+                  )}
                 </fieldset>
                 <fieldset>
                   <legend className={labelClass}>Vous étiez déjà au club l'an dernier ?</legend>
