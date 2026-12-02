@@ -1,0 +1,81 @@
+{
+  "id": "raquettes-loisir",
+  "titre": "Badminton et tennis de table loisir",
+  "resume": "Du jeu en créneaux, entre amis, sans compétition.",
+  "accroche": "Badminton, Tennis de table",
+  "slogan": "Jouer, sans pression",
+  "inclus": "assurance comprise",
+  "federation": {
+    "nom": "",
+    "sigle": "",
+    "url": ""
+  },
+  "couleurs": {
+    "primaire": "#B91C1C",
+    "secondaire": "#57534E"
+  },
+  "modules": {
+    "essais": true,
+    "adhesion": true,
+    "bureau": true
+  },
+  "cours": [
+    {
+      "nom": "Badminton initiation",
+      "niveau": "Débutant",
+      "description": "Prise en main de la raquette, déplacements, premiers échanges.",
+      "bienfaits": [
+        "Réflexes",
+        "Souffle",
+        "Jeu"
+      ]
+    },
+    {
+      "nom": "Badminton loisir",
+      "niveau": "Tous niveaux",
+      "description": "Jeu en double et matchs amicaux, niveaux mélangés, sans compétition obligatoire.",
+      "bienfaits": [
+        "Réflexes",
+        "Convivialité",
+        "Jeu"
+      ]
+    },
+    {
+      "nom": "Tennis de table loisir",
+      "niveau": "Tous niveaux",
+      "description": "Parties en simple ou en double, à tour de rôle, à son niveau.",
+      "bienfaits": [
+        "Coordination",
+        "Réflexes",
+        "Jeu"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Faut-il être bon pour jouer ?",
+      "reponse": "Non. Les niveaux sont mélangés et personne n’est classé. On joue pour le plaisir.",
+      "populaire": true
+    },
+    {
+      "question": "Quels documents faut-il fournir ?",
+      "reponse": "Le bureau vous indique, à l’inscription, les documents demandés : questionnaire de santé ou certificat médical, selon l’activité et la fédération."
+    },
+    {
+      "question": "Dois-je apporter ma raquette ?",
+      "reponse": "Pour commencer, demandez au bureau si du matériel est prêté. Des chaussures de salle propres sont à prévoir."
+    },
+    {
+      "question": "Y a-t-il de la compétition ?",
+      "reponse": "Non, sauf si vous le souhaitez : le programme est du jeu loisir."
+    },
+    {
+      "question": "Je peux m’inscrire en cours d’année ?",
+      "reponse": "Oui. L’adhésion est de {tarif} pour la saison en cours.{?essais| Les {essais} premières séances sont gratuites.}"
+    },
+    {
+      "question": "Je n’habite pas {ville}, je peux venir ?",
+      "reponse": "Oui. Les séances sont à {ville}. Des adhérents viennent aussi des communes autour."
+    }
+  ]
+}
