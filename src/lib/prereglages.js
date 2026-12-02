@@ -9,10 +9,28 @@ import yoga from './prereglages/yoga.json' with { type: 'json' };
 import chorale from './prereglages/chorale.json' with { type: 'json' };
 import danse from './prereglages/danse.json' with { type: 'json' };
 import omnisport from './prereglages/omnisport.json' with { type: 'json' };
+import pilatesFitness from './prereglages/pilates-fitness.json' with { type: 'json' };
+import marcheRandonnee from './prereglages/marche-randonnee.json' with { type: 'json' };
+import artsMartiauxDoux from './prereglages/arts-martiaux-doux.json' with { type: 'json' };
+import aquagym from './prereglages/aquagym.json' with { type: 'json' };
+import retraiteSportive from './prereglages/retraite-sportive.json' with { type: 'json' };
+import raquettesLoisir from './prereglages/raquettes-loisir.json' with { type: 'json' };
 import { dossierVide, normaliserDossier } from './dossier.js';
 
 /** Types proposés, dans l’ordre d’affichage. */
-export const PRESETS = [gymVolontaire, yoga, chorale, danse, omnisport];
+export const PRESETS = [
+  gymVolontaire,
+  yoga,
+  chorale,
+  danse,
+  omnisport,
+  pilatesFitness,
+  marcheRandonnee,
+  artsMartiauxDoux,
+  aquagym,
+  retraiteSportive,
+  raquettesLoisir,
+];
 
 export const PRESET_AUCUN = {
   id: '',

@@ -1,0 +1,81 @@
+{
+  "id": "retraite-sportive",
+  "titre": "Sport senior",
+  "resume": "Gym douce, marche, équilibre : des activités adaptées aux seniors, sans compétition.",
+  "accroche": "Gym douce, Marche, Équilibre",
+  "slogan": "Rester actif, à son rythme",
+  "inclus": "licence et assurance comprises",
+  "federation": {
+    "nom": "Fédération française de la retraite sportive",
+    "sigle": "FFRS",
+    "url": "https://www.ffrs-retraite-sportive.org"
+  },
+  "couleurs": {
+    "primaire": "#4D7C0F",
+    "secondaire": "#57534E"
+  },
+  "modules": {
+    "essais": true,
+    "adhesion": true,
+    "bureau": true
+  },
+  "cours": [
+    {
+      "nom": "Gym douce",
+      "niveau": "Tous niveaux",
+      "description": "Mouvements simples pour entretenir mobilité et souplesse, debout ou sur chaise.",
+      "bienfaits": [
+        "Mobilité",
+        "Souplesse",
+        "Groupe"
+      ]
+    },
+    {
+      "nom": "Marche",
+      "niveau": "Tous niveaux",
+      "description": "Sortie d’une heure à allure tranquille. On discute, on s’arrête si besoin.",
+      "bienfaits": [
+        "Plein air",
+        "Cardio doux",
+        "Convivialité"
+      ]
+    },
+    {
+      "nom": "Équilibre",
+      "niveau": "Tous niveaux",
+      "description": "Exercices d’équilibre et de coordination, en sécurité, avec appui à portée de main.",
+      "bienfaits": [
+        "Équilibre",
+        "Coordination",
+        "Confiance"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Il y a une limite d’âge ?",
+      "reponse": "La fédération s’adresse aux plus de 50 ans. Demandez au bureau les conditions d’âge de l’association.",
+      "populaire": true
+    },
+    {
+      "question": "Quels documents faut-il fournir ?",
+      "reponse": "Le bureau vous indique, à l’inscription, les documents demandés : questionnaire de santé ou certificat médical, selon l’activité et la fédération."
+    },
+    {
+      "question": "Je n’ai pas fait de sport depuis longtemps.",
+      "reponse": "Les séances s’adaptent : chacun reste à son rythme et peut s’arrêter à tout moment."
+    },
+    {
+      "question": "Quelle tenue prévoir ?",
+      "reponse": "Des vêtements confortables et des chaussures de sport propres. Une bouteille d’eau est utile."
+    },
+    {
+      "question": "Je peux m’inscrire en cours d’année ?",
+      "reponse": "Oui. L’adhésion est de {tarif} pour la saison en cours.{?essais| Les {essais} premières séances sont gratuites.}"
+    },
+    {
+      "question": "Je n’habite pas {ville}, je peux venir ?",
+      "reponse": "Oui. Les séances sont à {ville}. Des adhérents viennent aussi des communes autour."
+    }
+  ]
+}

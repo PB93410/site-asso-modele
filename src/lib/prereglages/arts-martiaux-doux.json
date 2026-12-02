@@ -1,0 +1,81 @@
+{
+  "id": "arts-martiaux-doux",
+  "titre": "Tai-chi et qi gong",
+  "resume": "Mouvements lents et respiration, sans contact ni compétition.",
+  "accroche": "Tai-chi, Qi gong",
+  "slogan": "Lenteur, souffle, présence",
+  "inclus": "assurance comprise",
+  "federation": {
+    "nom": "",
+    "sigle": "",
+    "url": ""
+  },
+  "couleurs": {
+    "primaire": "#4338CA",
+    "secondaire": "#57534E"
+  },
+  "modules": {
+    "essais": true,
+    "adhesion": true,
+    "bureau": true
+  },
+  "cours": [
+    {
+      "nom": "Tai-chi débutants",
+      "niveau": "Débutant",
+      "description": "Premières formes, pas à pas, debout et en groupe. Aucun contact, aucune compétition.",
+      "bienfaits": [
+        "Équilibre",
+        "Calme",
+        "Souplesse"
+      ]
+    },
+    {
+      "nom": "Tai-chi confirmés",
+      "niveau": "Confirmé",
+      "description": "Enchaînements plus complets, pour celles et ceux qui connaissent déjà les premières formes.",
+      "bienfaits": [
+        "Concentration",
+        "Fluidité",
+        "Mobilité"
+      ]
+    },
+    {
+      "nom": "Qi gong",
+      "niveau": "Tous niveaux",
+      "description": "Mouvements lents coordonnés avec la respiration, praticables debout ou assis.",
+      "bienfaits": [
+        "Respiration",
+        "Détente",
+        "Mobilité"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Faut-il être souple pour venir ?",
+      "reponse": "Non. Les mouvements sont lents et se font à votre amplitude, sans forcer.",
+      "populaire": true
+    },
+    {
+      "question": "Quels documents faut-il fournir ?",
+      "reponse": "Le bureau vous indique, à l’inscription, les documents demandés : questionnaire de santé ou certificat médical, selon l’activité et la fédération."
+    },
+    {
+      "question": "Est-ce un art martial ?",
+      "reponse": "Le tai-chi est issu d’un art martial chinois, mais il est pratiqué ici sans contact ni compétition."
+    },
+    {
+      "question": "Quelle tenue prévoir ?",
+      "reponse": "Des vêtements souples et des chaussures plates ou des chaussons."
+    },
+    {
+      "question": "Je peux m’inscrire en cours d’année ?",
+      "reponse": "Oui. L’adhésion est de {tarif} pour la saison en cours.{?essais| Les {essais} premières séances sont gratuites.}"
+    },
+    {
+      "question": "Je n’habite pas {ville}, je peux venir ?",
+      "reponse": "Oui. Les séances sont à {ville}. Des adhérents viennent aussi des communes autour."
+    }
+  ]
+}

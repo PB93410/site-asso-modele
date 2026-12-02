@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import ASSO from '../asso.config.js';
 import { dossierVide } from '../src/lib/dossier.js';
 import {
   IDS_PREREGLAGES,
@@ -10,7 +11,19 @@ import {
 
 describe('préréglages par type d’association', () => {
   it('propose les types demandés, plus « Autre / aucun »', () => {
-    expect(IDS_PREREGLAGES).toEqual(['gym-volontaire', 'yoga', 'chorale', 'danse', 'omnisport']);
+    expect(IDS_PREREGLAGES).toEqual([
+      'gym-volontaire',
+      'yoga',
+      'chorale',
+      'danse',
+      'omnisport',
+      'pilates-fitness',
+      'marche-randonnee',
+      'arts-martiaux-doux',
+      'aquagym',
+      'retraite-sportive',
+      'raquettes-loisir',
+    ]);
     expect(listePrereglages().map((p) => p.id)).toEqual([...IDS_PREREGLAGES, '']);
     expect(listePrereglages().at(-1)?.titre).toMatch(/autre/i);
   });
@@ -64,5 +77,40 @@ describe('préréglages par type d’association', () => {
     expect(danse.federation.sigle).toBe('FFD');
     expect(danse.cours.map((c) => c.nom)).toContain('Danse de salon');
     expect(danse.cours.map((c) => c.nom)).not.toContain('Gym douce');
+  });
+
+  it('identifiants uniques, modules connus, couleur lisible sur blanc, rien de propre à une association', () => {
+    const ids = PRESETS.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const modulesConnus = Object.keys(ASSO.modules);
+    const luminance = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => {
+        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    for (const p of PRESETS) {
+      expect(p.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      for (const m of Object.keys(p.modules || {})) expect(modulesConnus).toContain(m);
+      expect(1.05 / (luminance(p.couleurs!.primaire) + 0.05)).toBeGreaterThanOrEqual(4.5);
+      expect(new Set(p.cours!.map((c) => c.nom)).size).toBe(p.cours!.length);
+      expect(JSON.stringify(p)).not.toMatch(/Vaujours|GVV/i);
+      if (p.federation?.url) expect(p.federation.url).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('chaque nouveau préréglage sport s’applique et garde le nom saisi', () => {
+    const nouveaux = ['pilates-fitness', 'marche-randonnee', 'arts-martiaux-doux', 'aquagym', 'retraite-sportive', 'raquettes-loisir'];
+    for (const id of nouveaux) {
+      const depart = { ...dossierVide(), association: { ...dossierVide().association, nom: 'Les Tilleuls' } };
+      const d = appliquerPrereglage(depart, id);
+      expect(d.typeAsso).toBe(id);
+      expect(d.association.nom).toBe('Les Tilleuls');
+      expect(d.cours.length).toBeGreaterThan(1);
+      expect(d.faq.length).toBeGreaterThan(4);
+    }
+    expect(appliquerPrereglage(dossierVide(), 'marche-randonnee').federation.sigle).toBe('FFRandonnée');
+    expect(appliquerPrereglage(dossierVide(), 'retraite-sportive').federation.sigle).toBe('FFRS');
   });
 });

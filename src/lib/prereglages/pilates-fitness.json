@@ -1,0 +1,91 @@
+{
+  "id": "pilates-fitness",
+  "titre": "Pilates et fitness doux",
+  "resume": "Pilates, renforcement, step, zumba : des cours collectifs, au calme ou en musique.",
+  "accroche": "Pilates, Renforcement, Step, Zumba",
+  "slogan": "Bouger à son rythme, en groupe",
+  "inclus": "assurance comprise",
+  "federation": {
+    "nom": "",
+    "sigle": "",
+    "url": ""
+  },
+  "couleurs": {
+    "primaire": "#A16207",
+    "secondaire": "#57534E"
+  },
+  "modules": {
+    "essais": true,
+    "adhesion": true,
+    "bureau": true
+  },
+  "cours": [
+    {
+      "nom": "Pilates",
+      "niveau": "Tous niveaux",
+      "description": "Exercices au sol, respiration et gainage, en douceur. Le coach propose des variantes pour chacun.",
+      "bienfaits": [
+        "Gainage",
+        "Posture",
+        "Souffle"
+      ]
+    },
+    {
+      "nom": "Renforcement musculaire",
+      "niveau": "Tous niveaux",
+      "description": "Travail des grands groupes musculaires avec petit matériel, à votre rythme.",
+      "bienfaits": [
+        "Tonus",
+        "Force",
+        "Équilibre"
+      ]
+    },
+    {
+      "nom": "Step",
+      "niveau": "Intermédiaire",
+      "description": "Enchaînements sur une marche, en musique. La hauteur du step s’adapte.",
+      "bienfaits": [
+        "Cardio",
+        "Coordination",
+        "Rythme"
+      ]
+    },
+    {
+      "nom": "Zumba",
+      "niveau": "Tous niveaux",
+      "description": "Danse fitness sur des musiques entraînantes. Rien à apprendre avant : on suit le groupe.",
+      "bienfaits": [
+        "Cardio",
+        "Bonne humeur",
+        "Rythme"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Je n’ai jamais fait de Pilates, je peux venir ?",
+      "reponse": "Oui. Prévenez le coach en arrivant : il propose des variantes adaptées à chacun.",
+      "populaire": true
+    },
+    {
+      "question": "Quels documents faut-il fournir ?",
+      "reponse": "Le bureau vous indique, à l’inscription, les documents demandés : questionnaire de santé ou certificat médical, selon l’activité et la fédération."
+    },
+    {
+      "question": "Que faut-il apporter ?",
+      "reponse": "Un tapis, une serviette, une bouteille d’eau et une tenue souple. Le bureau précise le matériel disponible sur place."
+    },
+    {
+      "question": "Le step, c’est trop sportif pour moi ?",
+      "reponse": "Non. La hauteur se règle et le coach montre une version plus douce de chaque enchaînement."
+    },
+    {
+      "question": "Je peux m’inscrire en cours d’année ?",
+      "reponse": "Oui. L’adhésion est de {tarif} pour la saison en cours.{?essais| Les {essais} premières séances sont gratuites.}"
+    },
+    {
+      "question": "Je n’habite pas {ville}, je peux venir ?",
+      "reponse": "Oui. Les séances sont à {ville}. Des adhérents viennent aussi des communes autour."
+    }
+  ]
+}

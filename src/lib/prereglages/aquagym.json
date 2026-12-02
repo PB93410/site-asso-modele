@@ -1,0 +1,71 @@
+{
+  "id": "aquagym",
+  "titre": "Aquagym",
+  "resume": "Exercices en musique dans le bassin, au rythme de chacun.",
+  "accroche": "Aquagym douce, Aquagym tonique",
+  "slogan": "Bouger dans l’eau",
+  "inclus": "assurance comprise",
+  "federation": {
+    "nom": "",
+    "sigle": "",
+    "url": ""
+  },
+  "couleurs": {
+    "primaire": "#0369A1",
+    "secondaire": "#3F5C4A"
+  },
+  "modules": {
+    "essais": true,
+    "adhesion": true,
+    "bureau": true
+  },
+  "cours": [
+    {
+      "nom": "Aquagym douce",
+      "niveau": "Tous niveaux",
+      "description": "L’eau soutient le corps : mouvements amples, impact réduit, rythme tranquille.",
+      "bienfaits": [
+        "Mobilité",
+        "Détente",
+        "Souplesse"
+      ]
+    },
+    {
+      "nom": "Aquagym tonique",
+      "niveau": "Intermédiaire",
+      "description": "Rythme plus soutenu, avec petit matériel aquatique.",
+      "bienfaits": [
+        "Cardio",
+        "Tonus",
+        "Énergie"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Faut-il savoir nager ?",
+      "reponse": "Cela dépend de la profondeur du bassin utilisé. Le bureau vous le précise avant l’inscription.",
+      "populaire": true
+    },
+    {
+      "question": "Quels documents faut-il fournir ?",
+      "reponse": "Le bureau vous indique, à l’inscription, les documents demandés : questionnaire de santé ou certificat médical, selon l’activité et la fédération."
+    },
+    {
+      "question": "Que faut-il apporter ?",
+      "reponse": "Un maillot de bain, une serviette et des claquettes. Respectez le règlement de la piscine (bonnet, douche)."
+    },
+    {
+      "question": "L’entrée à la piscine est-elle comprise ?",
+      "reponse": "Le bureau précise ce que comprend la cotisation, entrée au bassin comprise ou non."
+    },
+    {
+      "question": "Je peux m’inscrire en cours d’année ?",
+      "reponse": "Oui. L’adhésion est de {tarif} pour la saison en cours.{?essais| Les {essais} premières séances sont gratuites.}"
+    },
+    {
+      "question": "Je n’habite pas {ville}, je peux venir ?",
+      "reponse": "Oui. Les séances sont à {ville}. Des adhérents viennent aussi des communes autour."
+    }
+  ]
+}

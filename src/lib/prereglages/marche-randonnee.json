@@ -1,0 +1,81 @@
+{
+  "id": "marche-randonnee",
+  "titre": "Marche et randonnée",
+  "resume": "Marche nordique, randonnée douce, marche active : des sorties en plein air.",
+  "accroche": "Marche nordique, Randonnée douce, Marche active",
+  "slogan": "Marcher ensemble, à son allure",
+  "inclus": "licence et assurance comprises",
+  "federation": {
+    "nom": "Fédération française de la randonnée pédestre",
+    "sigle": "FFRandonnée",
+    "url": "https://www.ffrandonnee.fr"
+  },
+  "couleurs": {
+    "primaire": "#166534",
+    "secondaire": "#3F5C4A"
+  },
+  "modules": {
+    "essais": true,
+    "adhesion": true,
+    "bureau": true
+  },
+  "cours": [
+    {
+      "nom": "Marche nordique",
+      "niveau": "Tous niveaux",
+      "description": "Marche avec bâtons, sur sentiers ou en ville. La technique s’apprend pendant la sortie.",
+      "bienfaits": [
+        "Plein air",
+        "Cardio doux",
+        "Groupe"
+      ]
+    },
+    {
+      "nom": "Randonnée douce",
+      "niveau": "Tous niveaux",
+      "description": "Sortie d’une demi-journée, dénivelé modéré, à l’allure du groupe.",
+      "bienfaits": [
+        "Nature",
+        "Endurance",
+        "Convivialité"
+      ]
+    },
+    {
+      "nom": "Marche active",
+      "niveau": "Intermédiaire",
+      "description": "Allure soutenue sur une heure à une heure et demie, sans bâtons.",
+      "bienfaits": [
+        "Souffle",
+        "Rythme",
+        "Énergie"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Faut-il savoir marcher avec des bâtons ?",
+      "reponse": "Non, la technique s’apprend en marchant. Demandez au bureau si des bâtons sont prêtés pour les premières séances.",
+      "populaire": true
+    },
+    {
+      "question": "Quels documents faut-il fournir ?",
+      "reponse": "Le bureau vous indique, à l’inscription, les documents demandés : questionnaire de santé ou certificat médical, selon l’activité et la fédération."
+    },
+    {
+      "question": "Quelles chaussures et quel équipement ?",
+      "reponse": "Des chaussures de marche ou de running à semelle crantée, des vêtements adaptés à la météo et une bouteille d’eau."
+    },
+    {
+      "question": "Que se passe-t-il en cas de mauvais temps ?",
+      "reponse": "En cas d’alerte météo, le bureau prévient les inscrits de l’annulation ou du changement de parcours."
+    },
+    {
+      "question": "Je peux m’inscrire en cours d’année ?",
+      "reponse": "Oui. L’adhésion est de {tarif} pour la saison en cours.{?essais| Les {essais} premières séances sont gratuites.}"
+    },
+    {
+      "question": "Je n’habite pas {ville}, je peux venir ?",
+      "reponse": "Oui. Les départs ont lieu à {ville} ou aux alentours ; le lieu est précisé pour chaque sortie. Des adhérents viennent aussi des communes autour."
+    }
+  ]
+}
