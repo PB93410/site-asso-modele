@@ -3,6 +3,8 @@ import {
   ESSAIS_LABEL,
   HAS_PAIEMENT_EN_LIGNE,
   INCLUS_LABEL,
+  A_PLUSIEURS_FORMULES,
+  FORMULES,
   NB_ESSAIS,
   PAIEMENT_NOM,
   TARIF_LABEL,
@@ -31,7 +33,9 @@ export default function MembershipSection({ variant = 'tarifs' }: { variant?: 'h
             </>
           ) : (
             <>
-              {TARIF_LABEL} l&apos;année — {INCLUS_LABEL}. Même tarif en cours de saison.
+              {A_PLUSIEURS_FORMULES
+                ? `À partir de ${Math.min(...FORMULES.map((f) => f.montant))} € l’année — ${INCLUS_LABEL}. Même tarif en cours de saison.`
+                : `${TARIF_LABEL} l’année — ${INCLUS_LABEL}. Même tarif en cours de saison.`}
               {essais && NB_ESSAIS > 0 ? ` Les ${ESSAIS_LABEL} restent disponibles.` : ''}
             </>
           )}

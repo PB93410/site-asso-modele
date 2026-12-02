@@ -20,6 +20,7 @@ import {
   readSheetValues,
 } from './_bureau-lib.mjs';
 import { lireReglages } from './_reglages.mjs';
+import { marqueFormule, resoudreFormule } from '../../src/lib/formules.js';
 import { sendAdhesionNotification } from './_adhesion-mail.mjs';
 import { ASSO, MODE_CARTE, MODULES, PAYMENT_MODES, SITE_URL } from '../../asso.derive.js';
 import { nouvelleReference, paiementIntegre } from './_paiement.mjs';
@@ -87,6 +88,8 @@ function extractFields(raw) {
     detail,
     droit_image: pickValue(d, 'droit_image'),
     qs_sport: pickValue(d, 'qs_sport'),
+    // Valeur brute : `resoudreFormule` refuse tout ce qui n'est pas un texte (pas de conversion silencieuse).
+    formule: d.formule,
     connu: pickValue(d, 'connu'),
     bot: pickValue(d, 'bot-field', 'bot_field'),
     deja_adherent: deja,
@@ -173,7 +176,12 @@ async function handler(event) {
     }
 
     const { reglages } = await lireReglages();
-    const tarif = reglages.tarif || ASSO.adhesion.tarif;
+    // Le montant vient de la config (formule), jamais du navigateur. Formule inconnue : refusée.
+    const choix = resoudreFormule(ASSO, f.formule, { surcharge: reglages.tarif });
+    if (!choix.ok) {
+      return publicJson(400, { ok: false, error: choix.erreur });
+    }
+    const tarif = choix.montant;
     const premiere = await readSheetValues(getAdherentsSheetId(), getAdherentsTab());
     const decalee = (premiere[0] || []).length >= 3 ? colonneDecalee(premiere[0], ADHERENTS_HEADERS) : null;
     if (decalee) {
@@ -232,7 +240,7 @@ async function handler(event) {
     const reference = nouvelleReference();
     const enLigne =
       Boolean(MODE_CARTE) && f.mode_paiement === MODE_CARTE && paiementIntegre() && !listeAttente && Number(montant) > 0;
-    detail = [detail, `Réf. ${reference}`].filter(Boolean).join(' · ');
+    detail = [detail, marqueFormule(choix.formule), `Réf. ${reference}`].filter(Boolean).join(' · ');
 
     const row = [
       f.nom,
@@ -269,6 +277,8 @@ async function handler(event) {
         ville: f.ville,
         mode_paiement: f.mode_paiement,
         numero_cheque: f.numero_cheque,
+        tarif,
+        formule: choix.formule?.label || '',
         detail,
         reference,
         enLigne,

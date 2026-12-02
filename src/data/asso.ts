@@ -1,5 +1,5 @@
 // Accès typé à asso.config.js + valeurs dérivées (adresse complète, téléphone international…).
-import { ASSO, VILLE_SLUG, essaisProposes } from '../../asso.derive.js';
+import { ASSO, FORMULES, VILLE_SLUG, essaisProposes } from '../../asso.derive.js';
 import type { AssoLieu } from '../../asso.config';
 
 export { ASSO };
@@ -15,9 +15,13 @@ export {
   PAYMENT_MODES,
   VILLE_SLUG,
   slugify,
+  FORMULES,
 } from '../../asso.derive.js';
 export const TEL_INTL = ASSO.whatsapp ? `+${ASSO.whatsapp}` : '';
+/** Prix de la formule par défaut (ou du tarif unique). Les formules : `FORMULES`. */
 export const TARIF_LABEL = `${ASSO.adhesion.tarif} €`;
+/** Plusieurs formules à proposer ? (Une seule = pas de choix à l'écran.) */
+export const A_PLUSIEURS_FORMULES = FORMULES.length > 1;
 export const HAS_FEDERATION = Boolean(ASSO.federation.nom);
 export const HAS_PAIEMENT_EN_LIGNE = Boolean(ASSO.adhesion.paiementUrl);
 export const NB_ESSAIS = ASSO.adhesion.essais;

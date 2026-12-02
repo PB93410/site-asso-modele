@@ -83,7 +83,7 @@ export function formatAdhesionFiche(f) {
     'Adhésion — nouvelle inscription',
     '',
     fullName,
-    `${ASSO.adhesion.tarif} € · ${mode}`,
+    `${Number(f.tarif) > 0 ? f.tarif : ASSO.adhesion.tarif} €${dash(f.formule) ? ` (${dash(f.formule)})` : ''} · ${mode}`,
   ];
 
   if (detail) lines.push(detail);

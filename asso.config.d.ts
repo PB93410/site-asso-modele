@@ -112,6 +112,11 @@ export interface AssoConfig {
   federation: { nom: string; sigle: string; url: string; logo: string };
   adhesion: {
     tarif: number;
+    /**
+     * Formules de tarif (facultatif, 6 au maximum). Absent ou vide = un seul tarif (`tarif`).
+     * La première est la formule par défaut : son montant remplace `tarif`.
+     */
+    tarifs?: { id: string; label: string; montant: number; inclus?: string }[];
     inclus: string;
     essais: number;
     paiementNom: string;

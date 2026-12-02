@@ -155,3 +155,30 @@ describe('npm run verifier — boîte mail du bureau', () => {
     expect(erreurs(r)).toEqual(expect.arrayContaining(['GOOGLE_CLIENT_ID manquante.', 'GOOGLE_CLIENT_SECRET manquante.']));
   });
 });
+
+describe('npm run verifier — formules de tarif', () => {
+  const avec = (tarifs: unknown, tarif = 140) => ({ ...ASSO, adhesion: { ...ASSO.adhesion, tarif, tarifs } });
+  const lancer = (asso: unknown) => verifierConfig(asso as typeof ASSO, TOUS, () => true, '2627');
+
+  it('sans formules : rien de plus à dire', () => {
+    expect(lancer(avec(undefined)).some((x: { texte: string }) => /formule/i.test(x.texte))).toBe(false);
+  });
+
+  it('formules valides : une ligne ok, et un avertissement si adhesion.tarif ne suit pas la première', () => {
+    const t = [
+      { id: 'tous-les-cours', label: 'Tous les cours', montant: 140 },
+      { id: 'un-cours', label: '1 cours', montant: 95 },
+    ];
+    const ok = lancer(avec(t));
+    expect(ok.some((x: { niveau: string; texte: string }) => x.niveau === 'ok' && /2 formule/.test(x.texte))).toBe(true);
+    expect(ok.some((x: { texte: string }) => /ne correspond pas/.test(x.texte))).toBe(false);
+    const decale = lancer(avec(t, 150));
+    expect(decale.some((x: { niveau: string; texte: string }) => x.niveau === 'attention' && /ne correspond pas/.test(x.texte))).toBe(true);
+  });
+
+  it('formule invalide : erreur', () => {
+    const r = lancer(avec([{ id: 'Mauvais Id', label: 'x', montant: 10 }]));
+    expect(erreurs(r).join(' ')).toMatch(/adhesion\.tarifs\[1\]\.id/);
+  });
+});
+

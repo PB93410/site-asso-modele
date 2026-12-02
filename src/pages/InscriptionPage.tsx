@@ -19,6 +19,8 @@ import {
   PAIEMENT_NOM,
   PAYMENT_MODES,
   TARIF_LABEL,
+  FORMULES,
+  A_PLUSIEURS_FORMULES,
 } from '../data/asso';
 import ContactDirect from '../components/ContactDirect';
 import { SEASON_LABEL } from '../data/CONFIG';
@@ -56,6 +58,8 @@ type FormState = {
   ville: string;
   mode_paiement: string;
   numero_cheque: string;
+  /** Identifiant de formule de tarif (vide = formule par défaut). */
+  formule: string;
   droit_image: string;
   qs_sport: string;
   deja_adherent: string;
@@ -77,6 +81,7 @@ const initial: FormState = {
   ville: ASSO.ville,
   mode_paiement: '',
   numero_cheque: '',
+  formule: '',
   droit_image: '',
   qs_sport: '',
   deja_adherent: '',
@@ -218,7 +223,11 @@ export default function InscriptionPage() {
   const recapPret = useRef(false);
   const TOTAL_STEPS = NB_ETAPES;
   const etapeCourante = ETAPES_ADHESION[step - 1];
-  const calc = calculerReste(ASSO.adhesion.tarif, { passSport, ancv, ce }, ASSO.financement);
+  // Formule choisie (la première par défaut). Le serveur recalcule le montant : on n'envoie que l'identifiant.
+  const formule = FORMULES.find((x) => x.id === form.formule) || FORMULES[0];
+  const tarifFormule = formule ? formule.montant : ASSO.adhesion.tarif;
+  const tarifLabel = `${tarifFormule} €`;
+  const calc = calculerReste(tarifFormule, { passSport, ancv, ce }, ASSO.financement);
   const isCarte = Boolean(MODE_CARTE) && form.mode_paiement === MODE_CARTE;
   const isBureau = Boolean(form.mode_paiement) && !isCarte;
   const isCheque = form.mode_paiement.startsWith('Chèque');
@@ -325,7 +334,7 @@ export default function InscriptionPage() {
   }
 
   function goNext() {
-    const err = erreurEtape(step, form, { tarifLabel: TARIF_LABEL });
+    const err = erreurEtape(step, form, { tarifLabel: tarifLabel });
     if (err) {
       montrerErreur(err.champ, err.message);
       return;
@@ -371,7 +380,7 @@ export default function InscriptionPage() {
             etape: 4,
           },
         ]
-      : [{ label: 'Cotisation', valeur: TARIF_LABEL, etape: 4 }]),
+      : [{ label: 'Cotisation', valeur: tarifLabel, etape: 4 }]),
   ];
 
   async function handleSubmit(e: FormEvent) {
@@ -384,7 +393,7 @@ export default function InscriptionPage() {
       return;
     }
     if (!recapPret.current) return;
-    const incomplet = premiereEtapeIncomplete(form, { tarifLabel: TARIF_LABEL });
+    const incomplet = premiereEtapeIncomplete(form, { tarifLabel: tarifLabel });
     if (incomplet) {
       setStep(incomplet.etape);
       montrerErreur(incomplet.champ, incomplet.message);
@@ -406,6 +415,7 @@ export default function InscriptionPage() {
         numero_cheque: form.mode_paiement.startsWith('Chèque')
           ? form.numero_cheque.trim().slice(0, 20)
           : '',
+        ...(formule ? { formule: formule.id } : {}),
         droit_image: form.droit_image,
         qs_sport: form.qs_sport,
         deja_adherent: form.deja_adherent || 'Non renseigné',
@@ -538,10 +548,10 @@ export default function InscriptionPage() {
               <li>Le bureau relit votre demande (souvent le jour même).</li>
               <li>
                 {paidByCarte
-                  ? `Quand vous serez prêt, vous pourrez ouvrir ${PAIEMENT_NOM} pour les ${TARIF_LABEL} (ce n’est pas automatique).`
+                  ? `Quand vous serez prêt, vous pourrez ouvrir ${PAIEMENT_NOM} pour les ${tarifLabel} (ce n’est pas automatique).`
                   : parVirement
                     ? `Vous faites le virement de ${aPayer}, avec la référence ci-dessous en libellé.`
-                    : `Vous réglez ${TARIF_LABEL} au bureau : ${PAIEMENTS_BUREAU}.`}
+                    : `Vous réglez ${tarifLabel} au bureau : ${PAIEMENTS_BUREAU}.`}
               </li>
               <li>Vous recevez la confirmation d&apos;adhésion et le créneau.</li>
             </ol>
@@ -562,7 +572,7 @@ export default function InscriptionPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 w-full min-h-[52px] rounded-full border-2 border-orange-primary text-orange-primary font-semibold text-[16px] hover:bg-orange-primary hover:text-white"
                   >
-                    Ouvrir {PAIEMENT_NOM} pour {TARIF_LABEL} <ExternalLink size={16} />
+                    Ouvrir {PAIEMENT_NOM} pour {tarifLabel} <ExternalLink size={16} />
                   </a>
                 ) : (
                   <p className="font-body text-[14px] text-brand-gray text-center min-h-[52px] flex items-center justify-center">
@@ -1001,10 +1011,25 @@ export default function InscriptionPage() {
                     {ETAPES_ADHESION[3].titre}
                   </h2>
                   <p className="font-body text-[14px] text-brand-gray">
-                    {TARIF_LABEL} l'année. Ce formulaire ne prélève rien.
+                    {tarifLabel} l'année. Ce formulaire ne prélève rien.
                   </p>
                 </div>
-                {MODULES.financement ? <BlocAides passSport={passSport} setPassSport={setPassSport} ancv={ancv} setAncv={setAncv} ce={ce} setCe={setCe} inputClass={inputClass} /> : null}
+                {A_PLUSIEURS_FORMULES ? (
+                  <fieldset id="formule" className="rounded-2xl bg-white border border-black/10 p-4 space-y-3">
+                    <legend className="font-display font-bold text-[18px] text-brand-black px-1">Votre formule</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {FORMULES.map((x) => (
+                        <Chip key={x.id} active={formule?.id === x.id} onClick={() => setField('formule', x.id)}>
+                          {x.label} — {x.montant} €
+                        </Chip>
+                      ))}
+                    </div>
+                    {formule?.inclus ? (
+                      <p className="font-body text-[14px] text-brand-gray">{formule.inclus}</p>
+                    ) : null}
+                  </fieldset>
+                ) : null}
+                {MODULES.financement ? <BlocAides tarif={tarifFormule} passSport={passSport} setPassSport={setPassSport} ancv={ancv} setAncv={setAncv} ce={ce} setCe={setCe} inputClass={inputClass} /> : null}
                 <div
                   id="mode_paiement"
                   role="group"
@@ -1206,6 +1231,7 @@ export default function InscriptionPage() {
 }
 
 function BlocAides({
+  tarif,
   passSport,
   setPassSport,
   ancv,
@@ -1214,6 +1240,7 @@ function BlocAides({
   setCe,
   inputClass,
 }: {
+  tarif: number;
   passSport: boolean;
   setPassSport: (v: boolean) => void;
   ancv: string;
@@ -1223,7 +1250,7 @@ function BlocAides({
   inputClass: string;
 }) {
   const p = aidesProposees(ASSO.financement);
-  const calc = calculerReste(ASSO.adhesion.tarif, { passSport, ancv, ce }, ASSO.financement);
+  const calc = calculerReste(tarif, { passSport, ancv, ce }, ASSO.financement);
   const l = libelleAides(calc);
   return (
     <fieldset className="rounded-2xl bg-white border border-black/10 p-4 space-y-3">

@@ -6,6 +6,8 @@
  * Ce module ne touche ni au disque ni au réseau : il sert au navigateur et à Node.
  */
 
+import { erreursFormules, formulesDe } from './formules.js';
+
 export const DOSSIER_VERSION = 1;
 export const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
@@ -156,7 +158,7 @@ export function dossierVide(date = new Date()) {
     contacts: { email: '', telephone: '', whatsapp: true, siteSouhaite: '', instagram: '', facebook: '', avisGoogle: '' },
     typeAsso: '',
     federation: { nom: '', sigle: '', url: '' },
-    adhesion: { tarif: 0, inclus: '', essais: 2, paiementNom: '', paiementUrl: '', autresPaiements: ['chèque', 'espèces'], iban: '' },
+    adhesion: { tarif: 0, tarifs: [], inclus: '', essais: 2, paiementNom: '', paiementUrl: '', autresPaiements: ['chèque', 'espèces'], iban: '' },
     saison: { label: saison, reprise: `${an}-09-07` },
     cours: [],
     planning: [],
@@ -188,7 +190,7 @@ export function normaliserDossier(raw) {
     contacts: merge(base.contacts, d.contacts),
     typeAsso: String(d.typeAsso ?? base.typeAsso ?? ''),
     federation: merge(base.federation, d.federation),
-    adhesion: merge(base.adhesion, d.adhesion),
+    adhesion: { ...merge(base.adhesion, d.adhesion), tarifs: Array.isArray(d.adhesion?.tarifs) ? d.adhesion.tarifs : [] },
     saison: merge(base.saison, d.saison),
     apparence: merge(base.apparence, d.apparence),
     modules: merge(base.modules, d.modules),
@@ -233,7 +235,9 @@ export function erreursDossier(dossier) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contacts.email)) add('contacts', 'contacts.email', 'Adresse e-mail de l’association invalide.');
   if (vide(d.contacts.telephone)) add('contacts', 'contacts.telephone', 'Un numéro de téléphone est obligatoire.');
 
-  if (!(Number(d.adhesion.tarif) > 0)) add('adhesion', 'adhesion.tarif', 'Indiquez le tarif annuel.');
+  if (d.adhesion.tarifs.length) {
+    for (const m of erreursFormules({ adhesion: { tarifs: d.adhesion.tarifs } })) add('adhesion', 'adhesion.tarifs', m);
+  } else if (!(Number(d.adhesion.tarif) > 0)) add('adhesion', 'adhesion.tarif', 'Indiquez le tarif annuel.');
   if (!(Number(d.adhesion.essais) >= 0 && Number(d.adhesion.essais) <= 10)) add('adhesion', 'adhesion.essais', 'Nombre d’essais gratuits : de 0 à 10.');
   if (d.adhesion.paiementUrl && !/^https:\/\//.test(d.adhesion.paiementUrl)) add('adhesion', 'adhesion.paiementUrl', 'Le lien de paiement doit commencer par https://');
   const iban = String(d.adhesion.iban || '').replace(/\s+/g, '');
@@ -364,7 +368,8 @@ export function configDepuisDossier(dossier, base) {
       logo: d.federation.nom.trim() ? '/assets/logo-federation.svg' : '',
     },
     adhesion: {
-      tarif: Number(d.adhesion.tarif),
+      tarif: formulesDe({ adhesion: d.adhesion })[0]?.montant ?? Number(d.adhesion.tarif),
+      ...(formulesDe({ adhesion: d.adhesion }).length ? { tarifs: formulesDe({ adhesion: d.adhesion }) } : {}),
       inclus: d.adhesion.inclus.trim() || (d.federation.nom.trim() ? 'licence et assurance comprises' : 'assurance comprise'),
       essais: Number(d.adhesion.essais),
       paiementNom: d.adhesion.paiementUrl ? d.adhesion.paiementNom.trim() || 'paiement en ligne' : '',

@@ -4,6 +4,8 @@
  * Un champ ajouté à asso.config.js doit l'être ici aussi.
  */
 
+import { formulesDe } from '../src/lib/formules.js';
+
 /** Chaîne JS entre apostrophes droites. */
 const q = (s) => `'${String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
 const liste = (a) => `[${(a || []).map(q).join(', ')}]`;
@@ -20,6 +22,29 @@ function lieu(l) {
   if (l.ville) lignes.push(`      ville: ${q(l.ville)},`);
   if (Number.isFinite(l.lat) && Number.isFinite(l.lon)) lignes.push(`      lat: ${l.lat},`, `      lon: ${l.lon},`);
   return `    {\n${lignes.join('\n')}\n    },`;
+}
+
+/** Formules de tarif : liste active si le dossier en contient, sinon exemple commenté. */
+function tarifsBloc(c) {
+  const formules = formulesDe({ adhesion: c.adhesion });
+  if (!formules.length) {
+    return `    /** Plusieurs formules (facultatif, 6 au maximum) : décommentez et adaptez. La première est la
+     *  formule par défaut, son montant remplace « tarif ». « id » : minuscules, chiffres, tirets.
+     *  Le montant est toujours calculé par le serveur à partir de cette liste (docs/ADAPTER-LE-MODELE.md).
+    tarifs: [
+      { id: 'tous-les-cours', label: 'Tous les cours', montant: 140, inclus: 'Accès à tous les cours de la semaine.' },
+      { id: 'un-cours', label: '1 cours par semaine', montant: 95 },
+      { id: 'couple', label: 'Couple', montant: 250, inclus: 'Deux adhésions, tous les cours.' },
+    ],
+    */
+`;
+  }
+  const lignes = formules.map((f) => `      { id: ${q(f.id)}, label: ${q(f.label)}, montant: ${f.montant}${f.inclus ? `, inclus: ${q(f.inclus)}` : ''} },`);
+  return `    /** Plusieurs formules : la première est la formule par défaut, son montant remplace « tarif ». */
+    tarifs: [
+${lignes.join('\n')}
+    ],
+`;
 }
 
 export function rendreConfig(c) {
@@ -154,7 +179,7 @@ ${(c.lieux || []).map(lieu).join('\n')}
   adhesion: {
     /** Tarif annuel en euros (nombre). */
     tarif: ${Number(c.adhesion?.tarif) || 0},
-    /** Ce que comprend le tarif. */
+${tarifsBloc(c)}    /** Ce que comprend le tarif. */
     inclus: ${q(c.adhesion?.inclus)},
     /** Nombre de séances d'essai gratuites. 0 = pas d'essai. */
     essais: ${Number(c.adhesion?.essais) || 0},

@@ -80,6 +80,7 @@ import { adresseAsso, envoyerMail, modeEnvoi } from './_envoi.mjs';
 import { lireOngletSite } from './_onglet.mjs';
 import { lireReference, nouvelleReference, paiementIntegre } from './_paiement.mjs';
 import { brancherStockage } from './_stockage.mjs';
+import { lireFormule, resoudreFormule } from '../../src/lib/formules.js';
 import { versV2 } from './_v2.mjs';
 import { lirePlanning, payloadPour } from './wallet.mjs';
 import COURS from '../../contenu/cours.json';
@@ -278,13 +279,17 @@ async function reinscrire(body, mail, fiches) {
     console.error('reinscription onglet', err?.message || err);
     return json(503, { error: `La réinscription n’est pas encore prête. Écrivez au bureau (${ASSO.email}).` });
   }
+  // Même formule que la saison passée si elle existe encore ; sinon (ou jamais notée) la formule par défaut.
+  const formulePrecedente = lireFormule(pickRow(f, 'DETAIL', 'Detail'));
+  const essai = resoudreFormule(ASSO, formulePrecedente);
+  const choixFormule = essai.ok ? essai : resoudreFormule(ASSO, '');
   const deja = dejaReinscrit(await lignesSuivante(periode.suivante), f);
   if (deja) return json(409, { error: `Déjà réinscrit(e) le ${pickRow(deja, 'DATE_DEMANDE')}.` });
   const date = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
   await appendRow(
     getAdherentsSheetId(),
     tab,
-    ligneReinscription(f, r.champs, { tarif: ASSO.adhesion.tarif, date, reference: nouvelleReference(), ancienNumero: numeroDe(f) }),
+    ligneReinscription(f, r.champs, { tarif: choixFormule.montant, formule: choixFormule.formule, date, reference: nouvelleReference(), ancienNumero: numeroDe(f) }),
   );
   if (modeEnvoi()) {
     const saison = periode.suivante.replace('-', '/');

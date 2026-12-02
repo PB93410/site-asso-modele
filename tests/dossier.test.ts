@@ -157,3 +157,49 @@ describe('asso.config.js écrit par l’outil', () => {
     fs.rmSync(root, { recursive: true, force: true });
   });
 });
+
+describe('formules de tarif dans le dossier', () => {
+  const avec = (tarifs: unknown[]) => {
+    const d = JSON.parse(JSON.stringify(dossier()));
+    d.adhesion.tarifs = tarifs;
+    return d;
+  };
+  const F = [
+    { id: 'tous-les-cours', label: 'Tous les cours', montant: 140 },
+    { id: 'couple', label: 'Couple', montant: 250, inclus: 'Deux adhésions' },
+  ];
+
+  it('sans formule : dossier et config inchangés', () => {
+    expect(normaliserDossier(dossier()).adhesion.tarifs).toEqual([]);
+    expect(configDepuisDossier(dossier(), ASSO).adhesion).not.toHaveProperty('tarifs');
+  });
+  it('avec formules : la première donne le tarif par défaut, tarif seul non exigé', () => {
+    const d = avec(F);
+    d.adhesion.tarif = 0;
+    expect(erreursDossier(d)).toEqual([]);
+    const a = configDepuisDossier(d, ASSO).adhesion;
+    expect(a.tarif).toBe(140);
+    expect(a.tarifs).toEqual([
+      { id: 'tous-les-cours', label: 'Tous les cours', montant: 140, inclus: '' },
+      { id: 'couple', label: 'Couple', montant: 250, inclus: 'Deux adhésions' },
+    ]);
+  });
+  it('formules invalides refusées avec un message', () => {
+    for (const mauvais of [[{ id: 'A B', label: 'x', montant: 5 }], [{ id: 'a', label: '', montant: 5 }], [{ id: 'a', label: 'x', montant: 0 }], [F[0], F[0]]]) {
+      const e = erreursDossier(avec(mauvais));
+      expect(e.some((x) => x.champ === 'adhesion.tarifs')).toBe(true);
+    }
+  });
+  it('la config écrite contient une liste active et se relit à l’identique', async () => {
+    const config = configDepuisDossier(avec(F), ASSO);
+    const src = rendreConfig(config);
+    expect(src).toMatch(/^ {4}tarifs: \[$/m);
+    expect(src).toContain("{ id: 'couple', label: 'Couple', montant: 250, inclus: 'Deux adhésions' },");
+    const fichier = path.join(os.tmpdir(), `cfg-${Date.now()}.mjs`);
+    fs.writeFileSync(fichier, src);
+    const relu = (await import(pathToFileURL(fichier))).default;
+    fs.rmSync(fichier);
+    expect(relu.adhesion.tarifs.map((f: { id: string }) => f.id)).toEqual(['tous-les-cours', 'couple']);
+    expect(relu.adhesion.tarif).toBe(140);
+  });
+});

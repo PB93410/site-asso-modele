@@ -49,6 +49,28 @@ Ouvrez [`asso.config.js`](../asso.config.js) à la racine et remplissez chaque c
 | `saison.pauses`, `saison.fin` | Vacances sans cours et fin de saison : l’accueil annonce « Pas de cours pendant les vacances de la Toussaint, reprise lundi 2 novembre » au lieu d’un cours qui n’a pas lieu. `du` = premier jour sans cours, `reprise` = jour où les cours reprennent. Les jours fériés sont calculés tout seuls ; `saison.feriesAvecCours` liste ceux où l’on fait cours quand même. |
 | `couleurs.primaire` | Contraste ≥ 4,5:1 avec le blanc (texte des boutons). Vérifiez sur webaim.org/resources/contrastchecker. |
 
+### Plusieurs formules de tarif (facultatif)
+
+Par défaut, un seul tarif (`adhesion.tarif`). Pour proposer par exemple « tous les cours », « 1 cours » et « couple », décommentez `adhesion.tarifs` dans `asso.config.js` (6 formules au maximum) :
+
+```js
+tarifs: [
+  { id: 'tous-les-cours', label: 'Tous les cours', montant: 140 },
+  { id: 'un-cours', label: '1 cours par semaine', montant: 95 },
+],
+```
+
+- La **première formule est celle par défaut** : son montant remplace `adhesion.tarif` partout (textes, SEO, réinscription).
+- `id` : minuscules, chiffres et tirets, unique. `montant` : euros, centimes permis. `inclus` : une phrase facultative affichée au choix.
+- Le formulaire d'inscription affiche le choix dès qu'il y a **deux formules ou plus**, et la page `/tarifs` les liste.
+- **Le montant n'est jamais envoyé par le navigateur** : le site envoie l'identifiant, le serveur retrouve le montant dans la config. Une formule inconnue est refusée.
+- La formule choisie est notée dans la colonne `DETAIL` du registre (`Formule : couple`), sans nouvelle colonne. Une fiche sans cette mention est traitée comme la formule par défaut. La réinscription reprend la formule de la saison passée si elle existe encore.
+- Le tarif de l'onglet Bureau → Autre → « Tarif et fin des essais » ne change que la première formule.
+- Les aides (`financement`) se calculent à partir de la formule choisie.
+- `npm run verifier` contrôle la liste.
+- Les extraits de données structurées (SEO) et les titres de pages annoncent le prix de la formule par défaut.
+- Pas encore pris en charge : réduction automatique « couple » calculée sur deux adhérents liés, cartes de séances.
+
 Choisissez aussi les **fonctions** (`modules`) : commencez par tout mettre à `false` sauf ce que vous brancherez tout de suite. Le site vitrine marche sans rien.
 
 Puis régénérez logo, favicons, image de partage et verso de carte :

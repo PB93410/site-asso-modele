@@ -7,6 +7,7 @@ import { ASSO } from '../asso.derive.js';
 import { contraste } from '../src/lib/dossier.js';
 import { IDS_PREREGLAGES } from '../src/lib/prereglages.js';
 import { remplir } from '../src/lib/gabarit.js';
+import { erreursFormules, formulesDe } from '../src/lib/formules.js';
 import { adresseAsso, MODES_ENVOI, modeEnvoi } from '../netlify/functions/_envoi.mjs';
 import { MODES_STOCKAGE, modeStockage } from '../netlify/functions/_stockage.mjs';
 import { modeBoite, reglagesImap } from '../netlify/functions/_boite.mjs';
@@ -93,6 +94,21 @@ export function verifierConfig(asso, modules, existe, saisonCourte) {
   r.push(lieux.length ? ok(`${lieux.length} lieu(x) de cours.`) : erreur('Aucun lieu de cours avec nom et rue.', 'Ajoutez-en un dans lieux.'));
 
   if (!(Number(asso.adhesion?.tarif) > 0)) r.push(erreur('adhesion.tarif : montant attendu (ex. 140).'));
+
+  const erreursTarifs = erreursFormules(asso);
+  for (const texte of erreursTarifs) r.push(erreur(texte, 'Voir docs/ADAPTER-LE-MODELE.md, section « Plusieurs formules de tarif ».'));
+  const formules = formulesDe(asso);
+  if (formules.length && !erreursTarifs.length) {
+    r.push(ok(`${formules.length} formule(s) de tarif : ${formules.map((f) => `${f.label} ${f.montant} €`).join(', ')}.`));
+    if (Number(asso.adhesion?.tarif) && Number(asso.adhesion.tarif) !== formules[0].montant) {
+      r.push(
+        attention(
+          'adhesion.tarif ne correspond pas à la première formule : c’est la première formule qui fait foi.',
+          `Mettez adhesion.tarif à ${formules[0].montant}, ou changez l’ordre des formules.`,
+        ),
+      );
+    }
+  }
 
   const typeAsso = String(asso.typeAsso || '').trim();
   if (typeAsso && !IDS_PREREGLAGES.includes(typeAsso)) {
