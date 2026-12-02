@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { bureauFetch } from '../../lib/bureauApi';
 import { EnTete, Retour } from './ui';
 import { bouton } from './styles';
+import { A_PLUSIEURS_FORMULES, FORMULES } from '../../data/asso';
 
 type Reglages = { tarif: number; finEssais: string };
 type Reponse = {
@@ -75,7 +76,11 @@ export default function BureauReglages({ onBack }: { onBack: () => void }) {
       <Retour onClick={onBack} />
       <EnTete
         titre="Tarif et fin des essais"
-        aide="Les formulaires s’en servent tout de suite. L’accueil et les tarifs, au prochain déploiement."
+        aide={`Les formulaires s’en servent tout de suite. L’accueil et les tarifs, au prochain déploiement.${
+          A_PLUSIEURS_FORMULES
+            ? ` Le tarif ci-dessous ne change que la première formule (« ${FORMULES[0].label} ») ; les autres se règlent dans asso.config.js.`
+            : ''
+        }`}
       />
       {etat === 'incorrect' ? (
         <p role="status" className="rounded-xl bg-amber-50 border border-amber-200 text-amber-950 px-4 py-3 font-body text-[15px]">

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import MembershipSection from '../sections/MembershipSection';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { ASSO, ESSAIS_LABEL, PAYMENT_MODES, TARIF_LABEL } from '../data/asso';
+import { A_PLUSIEURS_FORMULES, ASSO, ESSAIS_LABEL, FORMULES, PAYMENT_MODES, TARIF_LABEL } from '../data/asso';
 import { SEASON_LABEL } from '../data/CONFIG';
 
 export default function TarifsPage() {
@@ -39,10 +39,29 @@ export default function TarifsPage() {
           <h1 className="font-display font-black text-[28px] md:text-[40px] text-brand-black leading-tight mb-3">
             Tarifs et adhésion à {ASSO.ville}
           </h1>
-          <p className="font-body text-[16px] text-brand-gray leading-relaxed max-w-[640px]">
-            Un seul tarif : <strong className="text-brand-black">{TARIF_LABEL} l&apos;année</strong>,{' '}
-            {ASSO.adhesion.inclus}. Valable pour tous les cours, dès le premier jour comme en cours de saison.
-          </p>
+          {A_PLUSIEURS_FORMULES ? (
+            <>
+              <p className="font-body text-[16px] text-brand-gray leading-relaxed max-w-[640px]">
+                Cotisation annuelle, {ASSO.adhesion.inclus}. Choisissez la formule qui vous convient :
+              </p>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2 max-w-[760px]" aria-label="Formules de tarif">
+                {FORMULES.map((f) => (
+                  <li key={f.id} className="rounded-2xl bg-white border border-black/10 p-4">
+                    <p className="font-display font-bold text-[18px] text-brand-black">{f.label}</p>
+                    <p className="font-display font-black text-[28px] text-orange-primary leading-tight">
+                      {f.montant}&nbsp;€ <span className="font-body text-[14px] font-normal text-brand-gray">l&apos;année</span>
+                    </p>
+                    {f.inclus ? <p className="font-body text-[14px] text-brand-gray mt-1">{f.inclus}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="font-body text-[16px] text-brand-gray leading-relaxed max-w-[640px]">
+              Un seul tarif : <strong className="text-brand-black">{TARIF_LABEL} l&apos;année</strong>,{' '}
+              {ASSO.adhesion.inclus}. Valable pour tous les cours, dès le premier jour comme en cours de saison.
+            </p>
+          )}
         </div>
         <MembershipSection />
         <div className="content-max-width pb-12 -mt-4">

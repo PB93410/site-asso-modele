@@ -154,6 +154,15 @@ ${(c.lieux || []).map(lieu).join('\n')}
   adhesion: {
     /** Tarif annuel en euros (nombre). */
     tarif: ${Number(c.adhesion?.tarif) || 0},
+    /** Plusieurs formules (facultatif, 6 au maximum) : décommentez et adaptez. La première est la
+     *  formule par défaut, son montant remplace « tarif ». « id » : minuscules, chiffres, tirets.
+     *  Le montant est toujours calculé par le serveur à partir de cette liste (docs/ADAPTER-LE-MODELE.md).
+    tarifs: [
+      { id: 'tous-les-cours', label: 'Tous les cours', montant: 140, inclus: 'Accès à tous les cours de la semaine.' },
+      { id: 'un-cours', label: '1 cours par semaine', montant: 95 },
+      { id: 'couple', label: 'Couple', montant: 250, inclus: 'Deux adhésions, tous les cours.' },
+    ],
+    */
     /** Ce que comprend le tarif. */
     inclus: ${q(c.adhesion?.inclus)},
     /** Nombre de séances d'essai gratuites. 0 = pas d'essai. */

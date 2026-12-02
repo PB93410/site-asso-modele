@@ -1,8 +1,15 @@
 // Valeurs calculées à partir de asso.config.js, partagées par le site,
 // les fonctions Netlify et les scripts. Pas besoin de modifier ce fichier.
 import ASSO from './asso.config.js';
+import { formulesDe } from './src/lib/formules.js';
 
 export { ASSO };
+
+/** Formules de tarif valides (liste vide = un seul tarif). La première est celle par défaut. */
+export const FORMULES = formulesDe(ASSO);
+// Avec des formules, `adhesion.tarif` est le montant de la formule par défaut : tout le reste du
+// site (textes, JSON-LD, réinscription…) continue de lire ce seul nombre.
+if (FORMULES.length) ASSO.adhesion.tarif = FORMULES[0].montant;
 
 export const SITE_URL = ASSO.siteUrl.replace(/\/+$/, '');
 

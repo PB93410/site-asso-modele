@@ -104,7 +104,7 @@ const pick = (f, ...cles) => {
  * Ligne de l'onglet Adhérents (colonnes A→R) pour la saison suivante.
  * Identité reprise de la fiche ; coordonnées et réponses du formulaire.
  */
-export function ligneReinscription(fiche, champs, { tarif, date, reference, ancienNumero }) {
+export function ligneReinscription(fiche, champs, { tarif, formule = null, date, reference, ancienNumero }) {
   const notes = [
     `Cours: ${champs.cours.join(', ')}`,
     ancienNumero ? `Ancien n° ${ancienNumero}` : '',
@@ -124,7 +124,7 @@ export function ligneReinscription(fiche, champs, { tarif, date, reference, anci
     champs.mode_paiement,
     'En attente',
     String(tarif),
-    reference ? `Réinscription · Réf. ${reference}` : 'Réinscription',
+    ['Réinscription', formule?.id ? `Formule : ${formule.id}` : '', reference ? `Réf. ${reference}` : ''].filter(Boolean).join(' · '),
     '',
     champs.droit_image,
     champs.qs_sport,
