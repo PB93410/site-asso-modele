@@ -6,6 +6,7 @@ import {
   couleurLisible,
   saisonCourante,
   sigleDepuis,
+  slugify,
   telAffiche,
   whatsappDepuis,
   type Dossier,
@@ -369,16 +370,75 @@ const PAIEMENTS = ['chèque', 'espèces', 'chèques ANCV', 'Coupons sport', 'vir
 export function EtapeAdhesion({ d, maj, erreur }: PropsEtape) {
   const ad = d.adhesion;
   const [enLigne, setEnLigne] = useState(Boolean(ad.paiementUrl));
+  const formules = ad.tarifs;
+  const plusieurs = formules.length > 0;
+  // L'identifiant est tiré du nom, rendu unique ; il ne change jamais à la main.
+  const idPour = (label: string, i: number) => {
+    const base = slugify(label) || `formule-${i + 1}`;
+    const pris = formules.filter((_, k) => k !== i).map((f) => f.id);
+    let id = base;
+    for (let n = 2; pris.includes(id); n++) id = `${base}-${n}`;
+    return id;
+  };
+  const majFormule = (i: number, champ: 'label' | 'montant' | 'inclus', v: string) => {
+    const f = formules[i];
+    const suite =
+      champ === 'montant'
+        ? { ...f, montant: Number(v.replace(',', '.').replace(/[^\d.]/g, '')) || 0 }
+        : champ === 'label'
+          ? { ...f, label: v, id: idPour(v, i) }
+          : { ...f, inclus: v };
+    maj('adhesion.tarifs', formules.map((x, k) => (k === i ? suite : x)));
+  };
   return (
     <div className="space-y-5">
+      <Case
+        label="Proposer plusieurs formules de tarif"
+        aide="Par exemple « 1 cours par semaine », « tous les cours », « couple ». L’adhérent choisit à l’inscription ; le montant est toujours calculé par le site, jamais par le navigateur."
+        checked={plusieurs}
+        onChange={(v) =>
+          maj('adhesion.tarifs', v ? [{ id: 'tous-les-cours', label: 'Tous les cours', montant: ad.tarif || 0, inclus: '' }, { id: 'un-cours', label: '1 cours par semaine', montant: 0, inclus: '' }] : [])
+        }
+      />
+      {plusieurs ? (
+        <div className="space-y-4">
+          {erreur('adhesion.tarifs') ? <p className="text-red-700 font-medium">{erreur('adhesion.tarifs')}</p> : null}
+          <p className="text-[16px] text-slate-700">La première formule est celle proposée par défaut (6 formules au maximum).</p>
+          {formules.map((f, i) => (
+            <fieldset key={i} className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
+              <legend className="px-2 font-semibold text-[16px]">Formule {i + 1}{i === 0 ? ' (par défaut)' : ''}</legend>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Texte label="Nom de la formule" value={f.label} onChange={(v) => majFormule(i, 'label', v)} />
+                <Texte label="Montant (€)" inputMode="decimal" value={f.montant || ''} onChange={(v) => majFormule(i, 'montant', v)} />
+              </div>
+              <Texte label="Ce qu’elle comprend" facultatif value={f.inclus || ''} onChange={(v) => majFormule(i, 'inclus', v)} />
+              {formules.length > 1 ? (
+                <Bouton variante="discret" onClick={() => maj('adhesion.tarifs', formules.filter((_, k) => k !== i))}>
+                  Retirer cette formule
+                </Bouton>
+              ) : null}
+            </fieldset>
+          ))}
+          {formules.length < 6 ? (
+            <Bouton
+              variante="discret"
+              onClick={() => maj('adhesion.tarifs', [...formules, { id: idPour(`Formule ${formules.length + 1}`, formules.length), label: `Formule ${formules.length + 1}`, montant: 0, inclus: '' }])}
+            >
+              + Ajouter une formule
+            </Bouton>
+          ) : null}
+        </div>
+      ) : null}
       <div className="grid sm:grid-cols-2 gap-4">
-        <Texte
-          label="Cotisation annuelle (€)"
-          inputMode="decimal"
-          value={ad.tarif || ''}
-          onChange={(v) => maj('adhesion.tarif', Number(v.replace(',', '.').replace(/[^\d.]/g, '')) || 0)}
-          erreur={erreur('adhesion.tarif')}
-        />
+        {plusieurs ? null : (
+          <Texte
+            label="Cotisation annuelle (€)"
+            inputMode="decimal"
+            value={ad.tarif || ''}
+            onChange={(v) => maj('adhesion.tarif', Number(v.replace(',', '.').replace(/[^\d.]/g, '')) || 0)}
+            erreur={erreur('adhesion.tarif')}
+          />
+        )}
         <Choix
           label="Séances d’essai gratuites"
           value={String(ad.essais)}

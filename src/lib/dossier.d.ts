@@ -73,6 +73,7 @@ export interface Dossier {
   federation: { nom: string; sigle: string; url: string };
   adhesion: {
     tarif: number;
+    tarifs: { id: string; label: string; montant: number; inclus?: string }[];
     inclus: string;
     essais: number;
     paiementNom: string;
