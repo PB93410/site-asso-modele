@@ -61,3 +61,25 @@ describe('sante : npm run verifier', () => {
     expect(ok.some((x) => /Questionnaire de santé intégré : 2/.test(x.texte))).toBe(true);
   });
 });
+
+describe('sante : conservée quand l’outil réécrit asso.config.js', () => {
+  it('bloc actif relu à l’identique, apostrophes comprises', async () => {
+    const { rendreConfig } = await import('../scripts/_config-gabarit.mjs');
+    const fs = await import('node:fs');
+    const os = await import('node:os');
+    const path = await import('node:path');
+    const { pathToFileURL } = await import('node:url');
+    const sante = { titre: 'Santé', source: 'Fédé d\'essai', questions: ['L\'une ?', 'Deux'], pdfUrl: '/documents/q.pdf' };
+    const src = rendreConfig({ ...ASSO, sante } as never);
+    expect(src).toMatch(/^ {2}sante: \{$/m);
+    const f = path.join(os.tmpdir(), `sante-${Date.now()}.mjs`);
+    fs.writeFileSync(f, src);
+    const relu = (await import(pathToFileURL(f).href)).default;
+    fs.rmSync(f);
+    expect(relu.sante).toEqual(sante);
+  });
+  it('sans sante : exemple commenté, aucun bloc actif', async () => {
+    const { rendreConfig } = await import('../scripts/_config-gabarit.mjs');
+    expect(rendreConfig(ASSO as never)).not.toMatch(/^ {2}sante: \{$/m);
+  });
+});

@@ -4,6 +4,8 @@
  * Un champ ajouté à asso.config.js doit l'être ici aussi.
  */
 
+import { santeDe } from '../src/lib/sante.js';
+
 /** Chaîne JS entre apostrophes droites. */
 const q = (s) => `'${String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
 const liste = (a) => `[${(a || []).map(q).join(', ')}]`;
@@ -20,6 +22,27 @@ function lieu(l) {
   if (l.ville) lignes.push(`      ville: ${q(l.ville)},`);
   if (Number.isFinite(l.lat) && Number.isFinite(l.lon)) lignes.push(`      lat: ${l.lat},`, `      lon: ${l.lon},`);
   return `    {\n${lignes.join('\n')}\n    },`;
+}
+
+/** Questionnaire de santé : bloc actif si la config en contient un valide, sinon exemple commenté. */
+function santeBloc(c) {
+  const s = santeDe(c);
+  if (!s.actif) {
+    return `  // sante: {
+  //   titre: 'Questionnaire de santé',
+  //   source: 'Nom de la fédération ou du document officiel',
+  //   questions: ['Première question…', 'Deuxième question…'],
+  //   pdfUrl: 'https://exemple.fr/questionnaire.pdf', // facultatif
+  // },
+`;
+  }
+  const champs = [
+    s.titre ? `    titre: ${q(s.titre)},` : '',
+    s.source ? `    source: ${q(s.source)},` : '',
+    `    questions: [\n${s.questions.map((t) => `      ${q(t)},`).join('\n')}\n    ],`,
+    s.pdfUrl ? `    pdfUrl: ${q(s.pdfUrl)},` : '',
+  ].filter(Boolean);
+  return `  sante: {\n${champs.join('\n')}\n  },\n`;
 }
 
 export function rendreConfig(c) {
@@ -178,13 +201,7 @@ ${(c.lieux || []).map(lieu).join('\n')}
   // ---- Questionnaire de santé intégré (facultatif) ----
   // Décommentez et collez les questions de VOTRE fédération (le modèle n'en fournit aucune).
   // Les réponses restent dans le navigateur ; seul « OK » ou « Certificat demandé » est conservé.
-  // sante: {
-  //   titre: 'Questionnaire de santé',
-  //   source: 'Nom de la fédération ou du document officiel',
-  //   questions: ['Première question…', 'Deuxième question…'],
-  //   pdfUrl: 'https://exemple.fr/questionnaire.pdf', // facultatif
-  // },
-
+${santeBloc(c)}
   // ---- Liste d'attente (modules.listeAttente) ----
   listeAttente: {
     /** Places par défaut pour un créneau (essai) ou un cours (adhésion). */
