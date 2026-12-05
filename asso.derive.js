@@ -1,8 +1,12 @@
 // Valeurs calculées à partir de asso.config.js, partagées par le site,
 // les fonctions Netlify et les scripts. Pas besoin de modifier ce fichier.
 import ASSO from './asso.config.js';
+import { santeDe } from './src/lib/sante.js';
 
 export { ASSO };
+
+/** Questionnaire de santé intégré : `SANTE.actif` est faux si `sante` est absent ou invalide. */
+export const SANTE = santeDe(ASSO);
 
 export const SITE_URL = ASSO.siteUrl.replace(/\/+$/, '');
 

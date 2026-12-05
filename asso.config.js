@@ -160,6 +160,16 @@ const ASSO = {
     repliAdherents: 'plus d’une centaine',
   },
 
+  // ---- Questionnaire de santé intégré (facultatif) ----
+  // Décommentez et collez les questions de VOTRE fédération (le modèle n'en fournit aucune).
+  // Les réponses restent dans le navigateur ; seul « OK » ou « Certificat demandé » est conservé.
+  // sante: {
+  //   titre: 'Questionnaire de santé',
+  //   source: 'Nom de la fédération ou du document officiel',
+  //   questions: ['Première question…', 'Deuxième question…'],
+  //   pdfUrl: 'https://exemple.fr/questionnaire.pdf', // facultatif
+  // },
+
   // ---- Liste d'attente (modules.listeAttente) ----
   listeAttente: {
     /** Places par défaut pour un créneau (essai) ou un cours (adhésion). */

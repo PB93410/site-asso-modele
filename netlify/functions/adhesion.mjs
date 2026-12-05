@@ -21,6 +21,7 @@ import {
 } from './_bureau-lib.mjs';
 import { lireReglages } from './_reglages.mjs';
 import { sendAdhesionNotification } from './_adhesion-mail.mjs';
+import { qsSportSaisi } from '../../src/lib/sante.js';
 import { ASSO, MODE_CARTE, MODULES, PAYMENT_MODES, SITE_URL } from '../../asso.derive.js';
 import { nouvelleReference, paiementIntegre } from './_paiement.mjs';
 import { brancherStockage, modeStockage } from './_stockage.mjs';
@@ -168,8 +169,8 @@ async function handler(event) {
     if (f.code_postal && !/^\d{5}$/.test(f.code_postal.replace(/\s/g, ''))) {
       return publicJson(400, { ok: false, error: 'Code postal : 5 chiffres' });
     }
-    if (!f.droit_image || !f.qs_sport) {
-      return publicJson(400, { ok: false, error: 'Photos de cours et QS-SPORT sont requis' });
+    if (!f.droit_image || !qsSportSaisi(f.qs_sport)) {
+      return publicJson(400, { ok: false, error: 'Photos de cours et questionnaire de santé sont requis' });
     }
 
     const { reglages } = await lireReglages();

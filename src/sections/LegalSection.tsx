@@ -1,5 +1,5 @@
 import { Shield, Cookie, Mail, FileText } from 'lucide-react';
-import { ASSO, HAS_FEDERATION, MODULES, PAIEMENTS_BUREAU, PAIEMENT_NOM, SITE_URL } from '../data/asso';
+import { ASSO, HAS_FEDERATION, MODULES, PAIEMENTS_BUREAU, PAIEMENT_NOM, SANTE, SITE_URL } from '../data/asso';
 
 const FED = ASSO.federation.sigle || ASSO.federation.nom || 'fédération';
 
@@ -183,8 +183,8 @@ export function ConfidentialiteContent({ heading = 'h2' }: { heading?: HeadingLe
                   <li>
                     <strong className="text-brand-black">Formulaire /inscription</strong> : identité
                     (prénom, nom), téléphone, email (facultatif), date de naissance, adresse, mode de
-                    paiement prévu (sans encaissement en ligne), droit à l&apos;image, indication
-                    QS-SPORT, cours envisagés et message éventuel. Voir le détail ci-dessous.
+                    paiement prévu (sans encaissement en ligne), droit à l&apos;image, résultat
+                    du questionnaire de santé, cours envisagés et message éventuel. Voir le détail ci-dessous.
                   </li>
                   <li>
                     <strong className="text-brand-black">Liens WhatsApp</strong> : en cliquant sur un lien
@@ -353,9 +353,11 @@ export function ConfidentialiteContent({ heading = 'h2' }: { heading?: HeadingLe
                     obligations liées à la pratique fédérale.
                   </li>
                   <li>
-                    <strong className="text-brand-black">Attestation de santé</strong> — vous remplissez le
-                    questionnaire QS-SPORT chez vous et ne remettez qu&apos;une attestation sur
-                    l&apos;honneur. L&apos;association ne conserve aucune réponse. Un éventuel certificat
+                    <strong className="text-brand-black">Attestation de santé</strong> —{' '}
+                    {SANTE.actif
+                      ? "vous répondez au questionnaire sur le site : vos réponses restent dans votre navigateur et ne sont jamais transmises. Seul le résultat est conservé (attestation, ou certificat demandé)."
+                      : "vous remplissez le questionnaire de santé chez vous et ne remettez qu'une attestation sur l'honneur."}{' '}
+                    L&apos;association ne conserve aucune réponse. Un éventuel certificat
                     médical est conservé pendant la durée de l&apos;adhésion puis détruit.
                   </li>
                   <li>
@@ -758,8 +760,8 @@ function PratiqueReglementaireBlock() {
             <strong className="text-brand-black">Certificat médical et questionnaire de santé.</strong>{' '}
             Depuis 2022, le certificat médical n&apos;est plus obligatoire pour la pratique sportive
             de loisir non compétitive. L&apos;association demande à chaque adhérent de remplir le
-            questionnaire de santé <strong className="text-brand-black">QS-SPORT</strong> (Cerfa
-            n°&nbsp;<strong className="text-brand-black">15699*01</strong>) au moment de l&apos;inscription.
+            questionnaire de santé{SANTE.actif && SANTE.source ? <> ({SANTE.source})</> : null} au moment
+            de l&apos;inscription.
             Si une réponse au questionnaire est positive, un certificat médical de non
             contre-indication est requis.
           </p>

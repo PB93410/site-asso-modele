@@ -127,6 +127,20 @@ export interface AssoConfig {
   club?: {
     repliAdherents?: string;
   };
+  /**
+   * Questionnaire de santé intégré à l'inscription (facultatif). Absent = deux boutons « fait » / « pas encore ».
+   * Le texte des questions est celui de votre fédération : le modèle n'en fournit pas.
+   * Les réponses restent dans le navigateur ; seule l'issue (OK / Certificat demandé) est transmise.
+   */
+  sante?: {
+    /** Nom court utilisé dans les textes (ex. « questionnaire de santé de la fédération »). */
+    titre?: string;
+    /** Phrase d'en-tête (ex. « Questionnaire de santé de la Fédération X (sportif majeur). »). */
+    source?: string;
+    questions: string[];
+    /** Lien vers le PDF du questionnaire (https:// ou chemin du site). Vide = pas de lien. */
+    pdfUrl?: string;
+  };
   listeAttente: AssoListeAttente;
   financement: AssoFinancement;
   attestations: AssoAttestations;

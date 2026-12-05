@@ -61,6 +61,15 @@ Vous pouvez ensuite remplacer `public/assets/logo.svg` par votre vrai logo (et r
 
 ---
 
+### Questionnaire de santé intégré (facultatif)
+
+Par défaut, le formulaire d'inscription demande seulement « Oui, c'est fait » / « Pas encore ». Pour faire remplir le questionnaire sur le site, ajoutez `sante` dans `asso.config.js` (exemple commenté fourni) :
+
+- `questions` : le texte **de votre fédération** (le modèle n'en fournit aucun : collez-le depuis son document officiel). 20 questions maximum, une ligne chacune.
+- `source` (nom du document), `titre`, `pdfUrl` : facultatifs.
+
+Les réponses restent dans le navigateur et ne sont jamais envoyées. Seule l'issue est conservée dans la colonne QS_SPORT : `OK` (tout est non, attestation sur l'honneur) ou `Certificat demandé` (au moins un oui). Le serveur n'accepte que `OK`, `Certificat demandé`, `Oui` et `Non` (anciens formulaires) ; toute autre valeur est refusée. `npm run verifier` signale une liste vide ou invalide.
+
 ## Étape 3 — Contenus
 
 Le plus simple : faites remplir le **questionnaire en ligne** à l’association (préréglage par type, import Excel ou CSV), puis `npm run installer` (voir [CONFIGURATEUR.md](CONFIGURATEUR.md)). À la main, tout est dans `contenu/` (JSON) :

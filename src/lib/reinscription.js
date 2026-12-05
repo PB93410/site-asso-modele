@@ -1,3 +1,4 @@
+import { qsSportSaisi } from './sante.js';
 /**
  * Réinscription en un clic (depuis l'espace adhérent).
  *
@@ -78,7 +79,7 @@ export function controlerReponses(reponses, { modes, coursConnus }) {
   if (!cours.length) return { ok: false, erreur: 'Choisissez au moins un cours.' };
   if (!modes.includes(r.mode_paiement)) return { ok: false, erreur: 'Choisissez comment vous paierez à la rentrée.' };
   if (!['Oui', 'Non'].includes(r.droit_image)) return { ok: false, erreur: 'Répondez à la question des photos.' };
-  if (!['Oui', 'Non'].includes(r.qs_sport)) return { ok: false, erreur: 'Répondez à la question du questionnaire santé.' };
+  if (!qsSportSaisi(r.qs_sport)) return { ok: false, erreur: 'Répondez à la question du questionnaire santé.' };
   return {
     ok: true,
     champs: {

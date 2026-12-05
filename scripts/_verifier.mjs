@@ -5,6 +5,7 @@
 
 import { ASSO } from '../asso.derive.js';
 import { contraste } from '../src/lib/dossier.js';
+import { erreursSante } from '../src/lib/sante.js';
 import { IDS_PREREGLAGES } from '../src/lib/prereglages.js';
 import { remplir } from '../src/lib/gabarit.js';
 import { adresseAsso, MODES_ENVOI, modeEnvoi } from '../netlify/functions/_envoi.mjs';
@@ -128,6 +129,10 @@ export function verifierConfig(asso, modules, existe, saisonCourte) {
     }
   }
   if (r.every((x) => !/couleurs\./.test(x.texte))) r.push(ok('Couleurs lisibles (contraste ≥ 4,5:1).'));
+
+  const sante = erreursSante(asso);
+  for (const t of sante) r.push(erreur(t));
+  if (asso.sante && !sante.length) r.push(ok(`Questionnaire de santé intégré : ${asso.sante.questions.length} question(s).`));
 
   const fichiers = [
     [asso.logo, 'logo', 'npm run identite'],
